@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fanta Mondiale 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root { --green:#00c853;--yellow:#ffd600;--red:#f44336;--dark:#0a0a1a;--card:#13132a;--white:#fff; }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--dark);font-family:'Nunito',sans-serif;color:var(--white);height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;user-select:none;}
+  body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 20% 30%,rgba(0,200,83,.08) 0%,transparent 60%),radial-gradient(ellipse at 80% 70%,rgba(255,214,0,.08) 0%,transparent 60%);pointer-events:none;}
+  .slides-wrapper{width:100%;max-width:860px;padding:0 16px;position:relative;max-height:calc(100vh - 80px);display:flex;flex-direction:column;}
+  .slide{display:none;animation:fadeIn .4s ease;flex:1;overflow-y:auto;}
+  .slide.active{display:flex;flex-direction:column;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+  .card{background:var(--card);border-radius:24px;padding:26px 36px 24px;border:2px solid rgba(255,255,255,.07);box-shadow:0 8px 48px rgba(0,0,0,.6);position:relative;overflow-y:auto;overflow-x:hidden;max-height:calc(100vh - 130px);}
+  .card::before{content:'';position:absolute;top:-60px;right:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,var(--accent,#00c853) 0%,transparent 70%);opacity:.13;pointer-events:none;}
+  .slide-badge{position:absolute;top:16px;right:20px;font-family:'Bangers',cursive;font-size:1rem;letter-spacing:1px;color:rgba(255,255,255,.3);}
+  .slide-icon{font-size:2.6rem;margin-bottom:8px;display:block;}
+  .slide-title{font-family:'Bangers',cursive;font-size:2.2rem;letter-spacing:2px;margin-bottom:16px;line-height:1;color:var(--accent,#00c853);}
+  .slide-body{font-size:1rem;line-height:1.6;color:rgba(255,255,255,.88);}
+  .info-box{background:rgba(255,255,255,.05);border-left:4px solid var(--accent,#00c853);border-radius:10px;padding:10px 14px;margin:10px 0;font-size:.95rem;}
+  .info-box strong{color:var(--accent,#ffd600);}
+  .steps{margin-top:12px;display:flex;flex-direction:column;gap:9px;}
+  .step{display:flex;align-items:flex-start;gap:12px;}
+  .step-num{min-width:32px;height:32px;border-radius:50%;background:var(--accent,#00c853);color:#000;font-weight:900;font-size:.95rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .step-text{font-size:.95rem;line-height:1.5;padding-top:4px;}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;}
+  .grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px;}
+  .mini-card{background:rgba(255,255,255,.05);border-radius:12px;padding:12px 10px;text-align:center;border:1.5px solid rgba(255,255,255,.08);}
+  .mini-card .big-num{font-family:'Bangers',cursive;font-size:2rem;letter-spacing:1px;color:var(--accent,#ffd600);line-height:1;}
+  .mini-card .label{font-size:.75rem;color:rgba(255,255,255,.6);margin-top:3px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;}
+  .flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;}
+  .flow-item{background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.12);border-radius:10px;padding:7px 12px;font-size:.85rem;font-weight:800;text-align:center;}
+  .flow-arrow{font-size:1.3rem;color:var(--accent,#00c853);flex-shrink:0;}
+  .pill{display:inline-block;padding:3px 10px;border-radius:20px;font-size:.8rem;font-weight:800;background:var(--accent,#00c853);color:#000;margin:2px 3px;}
+  .bm-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:.92rem;}
+  .bm-row:last-child{border-bottom:none;}
+  .bm-icon{font-size:1.4rem;min-width:32px;text-align:center;}
+  .podium{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin-top:16px;}
+  .podium-col{text-align:center;}
+  .podium-bar{width:95px;border-radius:12px 12px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:8px;font-family:'Bangers',cursive;font-size:1.5rem;letter-spacing:1px;color:#000;}
+  .podium-bar .amt{font-size:1rem;}
+  .p1{height:120px;background:#ffd600;}.p2{height:88px;background:#b0bec5;}.p3{height:65px;background:#bf8a3d;}.pe{height:52px;background:#7c4dff;color:#fff!important;}
+  .podium-label{font-size:.75rem;color:rgba(255,255,255,.5);margin-top:5px;font-weight:800;}
+  .example-box{background:rgba(255,214,0,.07);border:1.5px dashed rgba(255,214,0,.4);border-radius:12px;padding:10px 14px;margin-top:12px;font-size:.9rem;color:rgba(255,255,255,.85);}
+  .example-box .ex-title{color:#ffd600;font-weight:900;font-size:.82rem;text-transform:uppercase;margin-bottom:5px;}
+  .simple-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.87rem;}
+  .simple-table th{background:rgba(255,255,255,.08);padding:7px 10px;text-align:left;font-weight:800;color:var(--accent,#ffd600);}
+  .simple-table td{padding:6px 10px;border-bottom:1px solid rgba(255,255,255,.05);}
+  .simple-table tr:last-child td{border-bottom:none;}
+  .warn{background:rgba(244,67,54,.1);border-left:4px solid #f44336;border-radius:10px;padding:9px 12px;margin-top:9px;font-size:.87rem;color:#ff8a80;}
+  .nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:16px;}
+  .nav-btn{background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.15);color:#fff;border-radius:12px;padding:9px 24px;font-family:'Nunito',sans-serif;font-weight:900;font-size:.95rem;cursor:pointer;transition:all .2s;}
+  .nav-btn:hover{background:rgba(255,255,255,.14);transform:scale(1.04);}
+  .nav-btn:disabled{opacity:.3;cursor:default;transform:none;}
+  .dots{display:flex;gap:6px;align-items:center;}
+  .dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.2);transition:all .25s;cursor:pointer;}
+  .dot.active{background:var(--green);width:20px;border-radius:4px;}
+  @media(max-width:600px){.card{padding:20px 16px 16px;}.slide-title{font-size:1.8rem;}.grid-2{grid-template-columns:1fr;}.grid-3{grid-template-columns:1fr 1fr;}.podium-bar{width:72px;}}
+</style>
+</head>
+<body>
+<div class="slides-wrapper">
+
+<!-- ═══════════════════════════════ SLIDE 1: INTRO ══════════════════════════════ -->
+<div class="slide active" data-accent="#00c853">
+  <div class="card" style="--accent:#00c853;">
+    <span class="slide-badge">1 / 12</span>
+    <span class="slide-icon">🌍⚽</span>
+    <div class="slide-title">FANTA MONDIALE 2026</div>
+    <div class="slide-body">
+      <p>Benvenuto nel <strong>Fanta Mondiale 2026</strong>! Ecco una guida completa per capire come funziona tutto.</p>
+      <div class="flow" style="margin-top:18px;">
+        <div class="flow-item">🎲 Sorteggio</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-item">📋 Crea rosa</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-item">⚽ Girone</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-item">🏆 Eliminazione</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-item">💰 Premio!</div>
+      </div>
+      <div class="info-box" style="margin-top:18px;">💶 <strong>Quota: 20€ a testa</strong> — da versare entro il <strong>10 giugno</strong> via PayPal o bonifico</div>
+      <div class="info-box">📱 <strong>App da installare:</strong> FantaPazz — FantaMondiale'26<br><small style="opacity:.7;">Il link per unirsi alla lega verrà inviato nel gruppo WhatsApp</small></div>
+      <div class="info-box" style="border-color:#ffd600;">⚠️ <strong>Importante:</strong> il torneo viene conteggiato dagli admin fuori dall'app</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ SLIDE 2: SORTEGGIO ══════════════════════════ -->
+<div class="slide" data-accent="#ffd600">
+  <div class="card" style="--accent:#ffd600;">
+    <span class="slide-badge">2 / 12</span>
+    <span class="slide-icon">🎲</span>
+    <div class="slide-title">IL SORTEGGIO</div>
+    <div class="slide-body">
+      <p>Ad ogni partecipante viene assegnata una <strong>nazione</strong> del Mondiale tramite sorteggio.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num" style="background:#ffd600;">1</div>
+          <div class="step-text">Ricevi la tua <strong>nazione sorteggiata</strong> (es. GIORDANIA)</div>
+        </div>
+        <div class="step">
+          <div class="step-num" style="background:#ffd600;">2</div>
+          <div class="step-text">Vieni inserito nel <strong>girone reale</strong> di quella nazione (es. Girone J con Argentina, Algeria, Austria)</div>
+        </div>
+        <div class="step">
+          <div class="step-num" style="background:#ffd600;">3</div>
+          <div class="step-text">Giochi le partite del girone <strong>esattamente come nel vero Mondiale</strong></div>
+        </div>
+      </div>
+      <div class="example-box">
+        <div class="ex-title">📌 Esempio</div>
+        A Matteo Rossi viene sorteggiata la <strong>GIORDANIA</strong> → entra nel Girone J e gioca contro chi ha sorteggiato Argentina, Algeria e Austria
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ SLIDE 3: LA ROSA ════════════════════════════ -->
+<div class="slide" data-accent="#29b6f6">
+  <div class="card" style="--accent:#29b6f6;">
+    <span class="slide-badge">3 / 12</span>
+    <span class="slide-icon">📋</span>
+    <div class="slide-title">COMPONI LA ROSA</div>
+    <div class="slide-body">
+      <p>Ogni allenatore deve formare una <strong>rosa di 25 giocatori</strong> usando le quotazioni dell'app.</p>
+      <div class="grid-2" style="margin-top:14px;">
+        <div class="mini-card"><div class="big-num" style="color:#29b6f6;">185M</div><div class="label">💰 Budget totale</div></div>
+        <div class="mini-card"><div class="big-num" style="color:#29b6f6;">25</div><div class="label">👤 Giocatori in rosa</div></div>
+      </div>
+      <div class="grid-2" style="margin-top:10px;">
+        <div class="mini-card"><div class="big-num" style="color:#ffd600;">3</div><div class="label">🧤 Portieri</div></div>
+        <div class="mini-card"><div class="big-num" style="color:#ffd600;">8</div><div class="label">🛡️ Difensori</div></div>
+        <div class="mini-card"><div class="big-num" style="color:#ffd600;">8</div><div class="label">⚙️ Centrocampisti</div></div>
+        <div class="mini-card"><div class="big-num" style="color:#ffd600;">6</div><div class="label">⚡ Attaccanti</div></div>
+      </div>
+      <div class="info-box" style="margin-top:12px;border-color:#ffd600;">⭐ <strong>OBBLIGO:</strong> almeno <strong>1 calciatore della tua nazione sorteggiata</strong> in rosa (non deve per forza giocare)</div>
+      <div class="warn">⏰ <strong>Scadenza:</strong> rosa completata in app entro il <strong>10 giugno a mezzanotte</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ SLIDE 4: FASE A GIRONI ══════════════════════ -->
+<div class="slide" data-accent="#00c853">
+  <div class="card" style="--accent:#00c853;">
+    <span class="slide-badge">4 / 12</span>
+    <span class="slide-icon">🏟️</span>
+    <div class="slide-title">FASE A GIRONI</div>
+    <div class="slide-body">
+      <p>La prima fase segue <strong>esattamente il calendario del Mondiale reale</strong>.</p>
+      <div class="info-box" style="margin-top:14px;">📅 <strong>Inizio:</strong> 11 giugno ore 21:00 (Messico - Sudafrica) — le rose vengono svelate pochi istanti prima!</div>
+      <div class="info-box">📱 Il gruppo <strong>FANTA MONDIALE 2026</strong> viene aggiornato quotidianamente con punteggi e classifiche</div>
+      <div style="margin-top:14px;">
+        <p style="font-weight:800;margin-bottom:8px;">🏆 Chi si qualifica ai sedicesimi?</p>
+        <div class="flow">
+          <div class="flow-item">🥇 1ª classificata<br>di ogni girone</div>
+          <div class="flow-arrow">+</div>
+          <div class="flow-item">🥈 2ª classificata<br>di ogni girone</div>
+          <div class="flow-arrow">+</div>
+          <div class="flow-item">⭐ Migliori 8<br>terze classificate</div>
+        </div>
+      </div>
+      <div class="warn" style="margin-top:12px;">❗ La rosa <strong>non è modificabile</strong> durante la fase a gironi</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ SLIDE 5: ELIMINAZIONE DIRETTA ═══════════════ -->
+<div class="slide" data-accent="#ffd600">
+  <div class="card" style="--accent:#ffd600;">
+    <span class="slide-badge">5 / 12</span>
+    <span class="slide-icon">⚔️</span>
+    <div class="slide-title">ELIMINAZIONE DIRETTA</div>
+    <div class="slide-body">
+      <p>Dalla fase ad eliminazione diretta, <strong>chi fa più punti passa</strong> — niente soglia gol.</p>
+      <div class="steps" style="margin-top:12px;">
+        <div class="step">
+          <div class="step-num" style="background:#ffd600;">🔄</div>
+          <div class="step-text"><strong>Prima dei sedicesimi:</strong> 6 cambi liberi dal listone<br><span style="opacity:.7;font-size:.85rem;">⏰ Entro domenica 28 giugno ore 20:00</span></div>
+        </div>
+        <div class="step">
+          <div class="step-num" style="background:#ffd600;">🔄</div>
+          <div class="step-text"><strong>Prima degli ottavi:</strong> altri 6 cambi<br><span style="opacity:.7;font-size:.85rem;">⏰ Entro sabato 4 luglio ore 22:00</span></div>
+        </div>
+        <div class="step">
+          <div class="step-num" style="background:#ffd600;">🔄</div>
+          <div class="step-text"><strong>Tra i quarti e le semifinali:</strong> ultimi 6 cambi (rosa definitiva!)<br><span style="opacity:.7;font-size:.85rem;">⏰ Entro lunedì 13 luglio ore 23:00</span></div>
+        </div>
+      </div>
+      <div class="warn" style="margin-top:12px;">❗ Chi non consegna la rosa in tempo viene <strong>eliminato senza rimborso</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ SLIDE 6: TORNEO DEGLI ELIMINATI ═════════════ -->
+<div class="slide" data-accent="#7c4dff">
+  <div class="card" style="--accent:#7c4dff;">
+    <span class="slide-badge">6 / 12</span>
+    <span class="slide-icon">💜</span>
+    <div class="slide-title">TORNEO ELIMINATI</div>
+    <div class="slide-body">
+      <p>Chi perde nella fase a gironi non è fuori del tutto — esiste un <strong>torneo parallelo</strong>!</p>
+      <div class="info-box" style="margin-top:14px;border-color:#7c4dff;">
+        👥 <strong>Chi partecipa?</strong><br>
+        Le <strong>4 peggiori terze</strong> + le <strong>quarte classificate</strong> di ogni girone = <strong>16 squadre</strong>
+      </div>
+      <div class="flow" style="margin-top:14px;flex-direction:column;gap:9px;">
+        <div style="display:flex;align-items:center;gap:8px;"><div class="flow-item" style="flex:1;text-align:center;">🏟️ Ottavi del torneo eliminati (16 sq.)</div></div>
+        <div class="flow-arrow" style="text-align:center;">↓</div>
+        <div style="display:flex;align-items:center;gap:8px;"><div class="flow-item" style="flex:1;text-align:center;border-color:#7c4dff;">🆚 Ottavi Extra — si aggiungono le <strong>8 migliori eliminate ai sedicesimi</strong> del torneo principale</div></div>
+        <div class="flow-arrow" style="text-align:center;">↓</div>
+        <div style="display:flex;align-items:center;gap:8px;"><div class="flow-item" style="flex:1;text-align:center;">⚔️ Quarti → 🔥 Semifinali</div></div>
+        <div class="flow-arrow" style="text-align:center;">↓</div>
+        <div style="display:flex;align-items:center;gap:8px;"><div class="flow-item" style="flex:1;text-align:center;background:rgba(124,77,255,.2);border-color:#7c4dff;">🏆 Finale — vincitore 100€</div></div>
+      </div>
+      <div class="warn" style="margin-top:10px;border-color:#7c4dff;background:rgba(124,77,255,.1);color:rgba(255,255,255,.7);">
+        📊 Le <strong style="color:#c4a0ff;">8 migliori eliminate ai sedicesimi</strong> sono determinate dal <strong style="color:#c4a0ff;">totale punti accumulati</strong> fino a quel momento (visibile sull'app)
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ SLIDE 7: TABELLONI ══════════════════════════ -->
+<div class="slide" data-accent="#00e5ff">
+  <div class="card" style="--accent:#00e5ff;padding:22px 28px 20px;max-height:calc(100vh - 130px);">
+    <span class="slide-badge">7 / 12</span>
+    <span class="slide-icon" style="font-size:2rem;">🗂️</span>
+    <div class="slide-title" style="font-size:1.85rem;margin-bottom:10px;">I TABELLONI</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start;">
+
+      <!-- TORNEO PRINCIPALE -->
+      <div>
+        <div style="text-align:center;font-size:.73rem;font-weight:900;letter-spacing:1px;color:#00e5ff;margin-bottom:9px;background:rgba(0,229,255,.07);border-radius:8px;padding:5px 0;">🏆 TORNEO PRINCIPALE</div>
+        <div style="background:rgba(0,229,255,.1);border:1.5px solid rgba(0,229,255,.35);border-radius:7px;padding:5px 10px;font-size:.72rem;font-weight:800;color:rgba(255,255,255,.85);text-align:center;margin-bottom:3px;">⚽ GIRONI</div>
+        <div style="text-align:center;margin:3px 0;"><span style="background:rgba(255,214,0,.15);border:1px solid rgba(255,214,0,.5);border-radius:20px;padding:2px 9px;font-size:.6rem;font-weight:900;color:#ffd600;">🔄 6 CAMBI — entro 28 giu ore 20:00</span></div>
+        <div style="background:rgba(0,229,255,.1);border:1.5px solid rgba(0,229,255,.35);border-radius:7px;padding:5px 10px;font-size:.72rem;font-weight:800;color:rgba(255,255,255,.85);text-align:center;margin-bottom:3px;">SEDICESIMI</div>
+        <div style="background:rgba(124,77,255,.12);border:1px dashed rgba(124,77,255,.6);border-radius:6px;padding:3px 7px;font-size:.61rem;color:#c4a0ff;text-align:center;margin-bottom:3px;">💀 8 migliori eliminate → Torneo Eliminati</div>
+        <div style="text-align:center;margin:3px 0;"><span style="background:rgba(255,214,0,.15);border:1px solid rgba(255,214,0,.5);border-radius:20px;padding:2px 9px;font-size:.6rem;font-weight:900;color:#ffd600;">🔄 6 CAMBI — entro 4 lug ore 22:00</span></div>
+        <div style="background:rgba(0,229,255,.1);border:1.5px solid rgba(0,229,255,.35);border-radius:7px;padding:5px 10px;font-size:.72rem;font-weight:800;color:rgba(255,255,255,.85);text-align:center;margin-bottom:3px;">OTTAVI</div>
+        <div style="background:rgba(0,229,255,.1);border:1.5px solid rgba(0,229,255,.35);border-radius:7px;padding:5px 10px;font-size:.72rem;font-weight:800;color:rgba(255,255,255,.85);text-align:center;margin-bottom:3px;">QUARTI</div>
+        <div style="text-align:center;margin:3px 0;"><span style="background:rgba(255,214,0,.15);border:1px solid rgba(255,214,0,.5);border-radius:20px;padding:2px 9px;font-size:.6rem;font-weight:900;color:#ffd600;">🔄 6 CAMBI — entro 13 lug ore 23:00</span></div>
+        <div style="background:rgba(0,229,255,.13);border:1.5px solid rgba(0,229,255,.45);border-radius:7px;padding:5px 10px;font-size:.72rem;font-weight:800;color:rgba(255,255,255,.9);text-align:center;margin-bottom:3px;">SEMIFINALI</div>
+        <div style="background:linear-gradient(135deg,rgba(255,214,0,.22),rgba(255,214,0,.06));border:2px solid #ffd600;border-radius:8px;padding:6px 10px;text-align:center;font-size:.76rem;font-weight:900;color:#ffd600;margin-top:2px;">🏆 FINALE — vincitore 500€</div>
+      </div>
+
+      <!-- TORNEO ELIMINATI -->
+      <div>
+        <div style="text-align:center;font-size:.73rem;font-weight:900;letter-spacing:1px;color:#ce93d8;margin-bottom:9px;background:rgba(124,77,255,.1);border-radius:8px;padding:5px 0;">💜 TORNEO ELIMINATI</div>
+        <div style="background:rgba(124,77,255,.08);border:1px solid rgba(124,77,255,.25);border-radius:6px;padding:3px 7px;font-size:.61rem;color:rgba(255,255,255,.6);text-align:center;margin-bottom:3px;">4 peggiori terze + quarte dei gironi</div>
+        <div style="text-align:center;margin:3px 0;"><span style="background:rgba(255,214,0,.08);border:1px solid rgba(255,214,0,.25);border-radius:20px;padding:2px 9px;font-size:.6rem;font-weight:900;color:rgba(255,214,0,.5);">🔄 6 CAMBI — entro 28 giu ore 20:00</span></div>
+        <div style="background:rgba(124,77,255,.12);border:1.5px solid rgba(124,77,255,.4);border-radius:7px;padding:5px 10px;font-size:.72rem;font-weight:800;color:rgba(255,255,255,.85);text-align:center;margin-bottom:3px;">OTTAVI</div>
+        <div style="background:rgba(124,77,255,.12);border:1px dashed rgba(124,77,255,.6);border-radius:6px;padding:3px 7px;font-size:.61rem;color:#c4a0ff;text-align:center;margin-bottom:3px;">+ 8 migliori eliminate dai sedicesimi del principale</div>
+        <div style="text-align:center;margin:3px 0;"><span style="background:rgba(255,214,0,.15);border:1px solid rgba(255,214,0,.5);border-radius:20px;padding:2px 9px;font-size:.6rem;font-weight:900;color:#ffd600;">🔄 6 CAMBI — entro 4 lug ore 22:00</span></div>
+        <div style="background:rgba(124,77,255,.15);border:1.5px solid rgba(124,77,255,.5);border-radius:7px;padding:5px 10px;font-size:.72rem;font-weight:800;color:rgba(255,255,255,.9);text-align:center;margin-bottom:3px;">OTTAVI EXTRA</div>
+        <div style="background:rgba(124,77,255,.15);border:1.5px solid rgba(124,77,255,.5);border-radius:7px;padding:5px 10px;font-size:.72rem;font-weight:800;color:rgba(255,255,255,.9);text-align:center;margin-bottom:3px;">QUARTI</div>
+        <div style="text-align:center;margin:3px 0;"><span style="background:rgba(255,214,0,.15);border:1px solid rgba(255,214,0,.5);border-radius:20px;padding:2px 9px;font-size:.6rem;font-weight:900;color:#ffd600;">🔄 6 CAMBI — entro 13 lug ore 23:00</span></div>
+        <div style="background:rgba(124,77,255,.18);border:1.5px solid rgba(124,77,255,.55);border-radius:7px;padding:5px 10px;font-size:.72rem;font-weight:800;color:rgba(255,255,255,.9);text-align:center;margin-bottom:3px;">SEMIFINALI</div>
+        <div style="background:linear-gradient(135deg,rgba(124,77,255,.28),rgba(124,77,255,.06));border:2px solid #7c4dff;border-radius:8px;padding:6px 10px;text-align:center;font-size:.76rem;font-weight:900;color:#ce93d8;margin-top:2px;">💜 FINALE — vincitore 100€</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ SLIDE 8: MONTEPREMI ═════════════════════════ -->
+<div class="slide" data-accent="#ffd600">
+  <div class="card" style="--accent:#ffd600;">
+    <span class="slide-badge">8 / 12</span>
+    <span class="slide-icon">💰</span>
+    <div class="slide-title">MONTEPREMI</div>
+    <div class="slide-body" style="text-align:center;">
+      <div class="podium">
+        <div class="podium-col"><div class="podium-bar p2"><div>🥈</div><div class="amt">250€</div></div><div class="podium-label">2° POSTO</div></div>
+        <div class="podium-col"><div class="podium-bar p1"><div>🏆</div><div class="amt">500€</div></div><div class="podium-label">1° POSTO</div></div>
+        <div class="podium-col"><div class="podium-bar p3"><div>🥉</div><div class="amt">110€</div></div><div class="podium-label">3° POSTO</div></div>
+      </div>
+      <div class="podium" style="margin-top:10px;">
+        <div class="podium-col"><div class="podium-bar pe" style="color:#fff;"><div>💜</div><div class="amt" style="font-size:.9rem;">100€</div></div><div class="podium-label">TORNEO<br>ELIMINATI</div></div>
+      </div>
+      <div class="info-box" style="margin-top:16px;text-align:left;border-color:#ffd600;">📊 <strong>Montepremi totale:</strong> 960€ (con 48 partecipanti a 20€)</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ SLIDE 9: BONUS & MALUS ═════════════════════ -->
+<div class="slide" data-accent="#ff7043">
+  <div class="card" style="--accent:#ff7043;">
+    <span class="slide-badge">9 / 12</span>
+    <span class="slide-icon">⚡</span>
+    <div class="slide-title">BONUS & MALUS</div>
+    <div class="slide-body">
+
+      <p style="font-size:.87rem;font-weight:800;color:#00c853;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px;">🟢 Bonus</p>
+      <div class="bm-row">
+        <div class="bm-icon">⚽</div>
+        <div><strong style="color:#00c853;">Gol</strong> (anche rigore) <strong style="color:#00c853;">+3</strong> &nbsp;|&nbsp; <strong style="color:#00c853;">Assist +1</strong></div>
+      </div>
+      <div class="bm-row">
+        <div class="bm-icon">🧤</div>
+        <div><strong style="color:#00c853;">Porta Inviolata</strong> (portiere) <strong style="color:#00c853;">+1</strong> &nbsp;|&nbsp; <strong style="color:#00c853;">Rigore Parato +3</strong></div>
+      </div>
+
+      <p style="font-size:.87rem;font-weight:800;color:#f44336;margin-top:8px;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px;">🔴 Malus</p>
+      <div class="bm-row">
+        <div class="bm-icon">❌</div>
+        <div><strong style="color:#f44336;">Rigore Sbagliato −3</strong> &nbsp;|&nbsp; <strong style="color:#f44336;">Autogol −2</strong></div>
+      </div>
+      <div class="bm-row">
+        <div class="bm-icon">🟨</div>
+        <div><strong style="color:#f44336;">Ammonizione −0.5</strong> &nbsp;|&nbsp; <strong style="color:#f44336;">Espulsione −2</strong></div>
+      </div>
+      <div class="bm-row">
+        <div class="bm-icon">🥅</div>
+        <div><strong style="color:#f44336;">Gol Subito</strong> (portiere) <strong style="color:#f44336;">−1</strong></div>
+      </div>
+
+      <p style="font-size:.87rem;font-weight:800;color:#ff7043;margin-top:8px;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px;">⭐ Bonus Speciali</p>
+      <div class="bm-row">
+        <div class="bm-icon">📈</div>
+        <div><strong style="color:#ff7043;">Soglia gol:</strong> ogni 4 punti da quota 66 (66 → 70 → 74 → 78 …)</div>
+      </div>
+      <div class="bm-row">
+        <div class="bm-icon">©️</div>
+        <div><strong style="color:#ff7043;">Bonus Capitano +1.5</strong> da voto ≥ 7 (non fantavoto)<br>
+        <small style="opacity:.7;">Il vicecapitano prende il bonus solo se il capitano non riceve voto</small></div>
+      </div>
+      <div class="bm-row" style="border:none;">
+        <div class="bm-icon">🛡️</div>
+        <div><strong style="color:#ff7043;">Modificatore Difesa:</strong> +1 (media ≥6) &nbsp;|&nbsp; +3 (media ≥6.5) &nbsp;|&nbsp; +6 (media ≥7)<br>
+        <small style="opacity:.7;">→ Vedi slide successiva per la spiegazione dettagliata</small></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ SLIDE 10: SCHIERAMENTO ═══════════════════════ -->
+<div class="slide" data-accent="#00e5ff">
+  <div class="card" style="--accent:#00e5ff;">
+    <span class="slide-badge">10 / 12</span>
+    <span class="slide-icon">📝</span>
+    <div class="slide-title">SCHIERAMENTO</div>
+    <div class="slide-body">
+      <div class="bm-row">
+        <div class="bm-icon">👕</div>
+        <div><strong style="color:#00e5ff;">11 titolari</strong> + <strong style="color:#00e5ff;">7 panchinari</strong> da schierare obbligatoriamente ogni giornata</div>
+      </div>
+      <div class="bm-row">
+        <div class="bm-icon">©️</div>
+        <div>Seleziona <strong style="color:#00e5ff;">Capitano</strong> e <strong style="color:#00e5ff;">Vicecapitano</strong> ogni giornata</div>
+      </div>
+      <div class="bm-row">
+        <div class="bm-icon">🚫</div>
+        <div><strong style="color:#f44336;">Vietato</strong> il modulo con <strong>4 attaccanti</strong></div>
+      </div>
+      <div class="bm-row">
+        <div class="bm-icon">🔄</div>
+        <div><strong style="color:#00e5ff;">Giocatori senza voto (S.V.):</strong><br>
+        <small>1. Sostituzione con il primo panchinaro dello <strong>stesso ruolo</strong></small><br>
+        <small>2. Se non disponibile → panchinaro di altro ruolo con cambio modulo (se possibile)</small></div>
+      </div>
+      <div class="bm-row">
+        <div class="bm-icon">🙈</div>
+        <div><strong style="color:#00e5ff;">Formazione nascosta:</strong> puoi nascondere la formazione inviata fino all'inizio della giornata</div>
+      </div>
+      <div class="bm-row">
+        <div class="bm-icon">⚠️</div>
+        <div><strong style="color:#ffd600;">Formazione non inviata:</strong><br>
+        <small>1. Nei gironi → ripristino dell'ultima formazione inviata</small><br>
+        <small>2. In eliminazione diretta → <strong style="color:#f44336;">sconfitta a tavolino</strong></small></div>
+      </div>
+      <div class="bm-row" style="border:none;">
+        <div class="bm-icon">💼</div>
+        <div><strong style="color:#00e5ff;">Problemi lavorativi?</strong> Avvisa gli admin il prima possibile: digli chi schierare per la giornata successiva</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ SLIDE 11: MODIFICATORE DIFESA ═══════════════ -->
+<div class="slide" data-accent="#ab47bc">
+  <div class="card" style="--accent:#ab47bc;">
+    <span class="slide-badge">11 / 12</span>
+    <span class="slide-icon">🛡️</span>
+    <div class="slide-title">MODIFICATORE DIFESA</div>
+    <div class="slide-body">
+      <p>Se schierate <strong>almeno 4 difensori</strong>, la media dei voti (NON fantavoti) dei <strong>3 difensori migliori + portiere</strong> vi dà un bonus:</p>
+      <div class="grid-3" style="margin-top:14px;">
+        <div class="mini-card"><div class="big-num" style="color:#ab47bc;">+1</div><div class="label">Media ≥ 6.0</div></div>
+        <div class="mini-card"><div class="big-num" style="color:#ab47bc;">+3</div><div class="label">Media ≥ 6.5</div></div>
+        <div class="mini-card"><div class="big-num" style="color:#ab47bc;">+6</div><div class="label">Media ≥ 7.0</div></div>
+      </div>
+      <div class="example-box">
+        <div class="ex-title">📌 Esempio pratico</div>
+        <table class="simple-table" style="margin-top:6px;">
+          <tr><th>Giocatore</th><th>Voto</th><th>Fantavoto</th></tr>
+          <tr><td>🧤 Neuer (P)</td><td>6.5</td><td>8</td></tr>
+          <tr><td>Dalot (D)</td><td>6.5</td><td>6</td></tr>
+          <tr><td>Blind (D)</td><td>6.0</td><td>5.5</td></tr>
+          <tr><td>Ake (D)</td><td style="color:#f44336;">5.5 ✗</td><td>6.5</td></tr>
+          <tr><td>Dimarco (D)</td><td>7.0</td><td>10</td></tr>
+        </table>
+        <div style="margin-top:8px;">
+          ✅ Migliori 3 difensori: <strong>Dalot (6.5), Blind (6.0), Dimarco (7.0)</strong><br>
+          📊 Media con Neuer: <strong>(6.5+6.5+6+7)/4 = 6.5</strong> → <span class="pill" style="background:#ab47bc;color:#fff;">+3 bonus!</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ SLIDE 12: RIEPILOGO ═════════════════════════ -->
+<div class="slide" data-accent="#00c853">
+  <div class="card" style="--accent:#00c853;">
+    <span class="slide-badge">12 / 12</span>
+    <span class="slide-icon">✅</span>
+    <div class="slide-title">RIEPILOGO RAPIDO</div>
+    <div class="slide-body">
+      <div class="bm-row"><div class="bm-icon">💶</div><div><strong>Quota:</strong> 20€ entro il <strong>10 giugno</strong></div></div>
+      <div class="bm-row"><div class="bm-icon">📱</div><div>Installa <strong>FantaPazz – FantaMondiale'26</strong></div></div>
+      <div class="bm-row"><div class="bm-icon">🎲</div><div>Aspetta il <strong>sorteggio nazione</strong></div></div>
+      <div class="bm-row"><div class="bm-icon">📋</div><div>Crea rosa da <strong>25 giocatori</strong> (185M) — completa in app entro <strong>10 giugno mezzanotte</strong></div></div>
+      <div class="bm-row"><div class="bm-icon">⭐</div><div>Almeno <strong>1 giocatore della tua nazione</strong> in rosa</div></div>
+      <div class="bm-row"><div class="bm-icon">📅</div><div>Gironi dall'<strong>11 giugno</strong>, poi eliminazione diretta</div></div>
+      <div class="bm-row"><div class="bm-icon">🔄</div><div><strong>6 cambi</strong> prima dei sedicesimi, degli ottavi, e tra i quarti e le semifinali</div></div>
+      <div class="bm-row" style="border:none;"><div class="bm-icon">🏆</div><div>Premio massimo: <strong style="color:#ffd600;">500€</strong></div></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Navigation -->
+<div class="nav">
+  <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)" disabled>◀ Indietro</button>
+  <div class="dots" id="dots"></div>
+  <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Avanti ▶</button>
+</div>
+</div>
+
+<script>
+  let current = 0;
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  const dotsEl = document.getElementById('dots');
+  for (let i = 0; i < total; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.onclick = () => goTo(i);
+    dotsEl.appendChild(d);
+  }
+  function goTo(n) {
+    slides[current].classList.remove('active');
+    dotsEl.children[current].classList.remove('active');
+    current = n;
+    slides[current].classList.add('active');
+    dotsEl.children[current].classList.add('active');
+    document.getElementById('prevBtn').disabled = current === 0;
+    document.getElementById('nextBtn').disabled = current === total - 1;
+  }
+  function changeSlide(dir) {
+    const next = current + dir;
+    if (next >= 0 && next < total) goTo(next);
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') changeSlide(1);
+    if (e.key === 'ArrowLeft') changeSlide(-1);
+  });
+  let tx = 0;
+  document.addEventListener('touchstart', e => tx = e.touches[0].clientX);
+  document.addEventListener('touchend', e => {
+    const dx = tx - e.changedTouches[0].clientX;
+    if (Math.abs(dx) > 40) changeSlide(dx > 0 ? 1 : -1);
+  });
+</script>
+</body>
+</html>
